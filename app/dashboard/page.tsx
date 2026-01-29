@@ -3,19 +3,19 @@
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
 import {
-  FiArrowLeft,
-  FiRefreshCw,
-  FiFilter,
-  FiAlertCircle,
-  FiAlertTriangle,
-  FiCheckCircle,
-  FiClock,
-  FiMessageSquare,
-  FiX
-} from 'react-icons/fi'
+  ArrowLeft,
+  RefreshCw,
+  Filter,
+  AlertCircle,
+  AlertTriangle,
+  CheckCircle,
+  Clock,
+  MessageSquare,
+  X
+} from 'lucide-react'
 import type { DashboardRequest, Language, RequestType, RequestStatus } from '@/types'
 
-// Mock data for dashboard (since MongoDB not integrated yet)
+// Mock data for dashboard
 const MOCK_REQUESTS: DashboardRequest[] = [
   {
     id: 'REQ001',
@@ -128,15 +128,15 @@ const MOCK_REQUESTS: DashboardRequest[] = [
 function PriorityIcon({ priority }: { priority: string }) {
   switch (priority) {
     case 'urgent':
-      return <FiAlertCircle className="text-red-500" />
+      return <AlertCircle className="w-4 h-4 text-red-500" strokeWidth={1.5} />
     case 'high':
-      return <FiAlertTriangle className="text-orange-500" />
+      return <AlertTriangle className="w-4 h-4 text-orange-500" strokeWidth={1.5} />
     case 'medium':
-      return <FiClock className="text-yellow-500" />
+      return <Clock className="w-4 h-4 text-yellow-600" strokeWidth={1.5} />
     case 'low':
-      return <FiCheckCircle className="text-green-500" />
+      return <CheckCircle className="w-4 h-4 text-green-500" strokeWidth={1.5} />
     default:
-      return <FiClock className="text-gray-500" />
+      return <Clock className="w-4 h-4 text-gray-500" strokeWidth={1.5} />
   }
 }
 
@@ -144,7 +144,7 @@ function PriorityIcon({ priority }: { priority: string }) {
 function LanguageBadge({ language }: { language: Language }) {
   const label = language === 'hindi' ? 'HI' : language === 'tamil' ? 'TA' : 'EN'
   return (
-    <span className="px-2 py-1 bg-[#C9A227]/20 text-[#C9A227] rounded text-xs font-medium">
+    <span className="px-2 py-1 bg-taj-gold/10 text-taj-gold rounded text-xs font-medium">
       {label}
     </span>
   )
@@ -153,10 +153,10 @@ function LanguageBadge({ language }: { language: Language }) {
 // Status badge component
 function StatusBadge({ status }: { status: RequestStatus }) {
   const colors = {
-    pending: 'bg-yellow-500/20 text-yellow-600',
-    'in-progress': 'bg-blue-500/20 text-blue-600',
-    resolved: 'bg-green-500/20 text-green-600',
-    escalated: 'bg-red-500/20 text-red-600'
+    pending: 'bg-yellow-500/10 text-yellow-600 border border-yellow-500/30',
+    'in-progress': 'bg-blue-500/10 text-blue-600 border border-blue-500/30',
+    resolved: 'bg-green-500/10 text-green-600 border border-green-500/30',
+    escalated: 'bg-red-500/10 text-red-600 border border-red-500/30'
   }
 
   return (
@@ -177,38 +177,38 @@ function RequestCard({
   const getTypeColor = (type: RequestType) => {
     switch (type) {
       case 'complaint':
-        return 'border-red-500/30 bg-red-500/5'
+        return 'border-red-500/40 bg-red-500/5'
       case 'service':
-        return 'border-blue-500/30 bg-blue-500/5'
+        return 'border-blue-500/40 bg-blue-500/5'
       case 'enquiry':
-        return 'border-green-500/30 bg-green-500/5'
+        return 'border-green-500/40 bg-green-500/5'
       default:
-        return 'border-gray-500/30 bg-gray-500/5'
+        return 'border-theme bg-secondary'
     }
   }
 
   return (
     <div
       onClick={onClick}
-      className={`p-4 rounded-lg border-2 ${getTypeColor(request.type)} cursor-pointer hover:shadow-lg transition-all`}
+      className={`p-5 rounded-lg border ${getTypeColor(request.type)} cursor-pointer hover:shadow-md transition-all`}
     >
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center space-x-2">
           <PriorityIcon priority={request.priority} />
-          <span className="font-semibold text-white capitalize">{request.type}</span>
+          <span className="font-medium text-primary capitalize text-sm">{request.type}</span>
         </div>
         <LanguageBadge language={request.language} />
       </div>
 
-      <div className="mb-2">
-        <div className="text-[#f5f5dc] text-sm">
-          Room {request.room_number} • {request.guest_name}
+      <div className="mb-3">
+        <div className="text-secondary text-sm mb-1">
+          Room {request.room_number} · {request.guest_name}
         </div>
-        <div className="text-white font-medium mt-1">{request.summary}</div>
+        <div className="text-primary font-medium">{request.summary}</div>
       </div>
 
       <div className="flex items-center justify-between">
-        <div className="text-[#f5f5dc]/60 text-xs">
+        <div className="text-secondary text-xs">
           {request.timestamp.toLocaleString()}
         </div>
         <StatusBadge status={request.status} />
@@ -229,61 +229,61 @@ function DetailModal({
   const [showOriginal, setShowOriginal] = useState(true)
 
   return (
-    <div className="fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50">
-      <div className="bg-[#722F37] rounded-lg max-w-3xl w-full max-h-[90vh] overflow-hidden border-2 border-[#C9A227]/50">
+    <div className="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+      <div className="bg-primary rounded-lg max-w-3xl w-full max-h-[90vh] overflow-hidden border border-theme shadow-2xl">
         {/* Header */}
-        <div className="bg-[#C9A227]/20 px-6 py-4 border-b border-[#C9A227]/30 flex items-center justify-between">
+        <div className="bg-secondary px-6 py-4 border-b border-light flex items-center justify-between">
           <div>
-            <h2 className="text-2xl font-semibold text-white">Request Details</h2>
-            <p className="text-[#f5f5dc] text-sm">ID: {request.id}</p>
+            <h2 className="text-2xl font-light text-primary mb-1">Request Details</h2>
+            <p className="text-secondary text-sm">ID: {request.id}</p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-white/10 rounded-full transition-colors"
+            className="p-2 hover:bg-taj-gold/10 rounded-lg transition-colors"
           >
-            <FiX className="text-white text-xl" />
+            <X className="text-primary w-5 h-5" strokeWidth={1.5} />
           </button>
         </div>
 
         {/* Content */}
         <div className="p-6 overflow-y-auto max-h-[calc(90vh-200px)]">
           {/* Info Grid */}
-          <div className="grid grid-cols-2 gap-4 mb-6">
+          <div className="grid grid-cols-2 gap-6 mb-6">
             <div>
-              <label className="text-[#f5f5dc]/60 text-sm">Type</label>
-              <div className="text-white font-medium capitalize">{request.type}</div>
+              <label className="text-secondary text-sm mb-1 block">Type</label>
+              <div className="text-primary font-medium capitalize">{request.type}</div>
             </div>
             <div>
-              <label className="text-[#f5f5dc]/60 text-sm">Priority</label>
+              <label className="text-secondary text-sm mb-1 block">Priority</label>
               <div className="flex items-center space-x-2">
                 <PriorityIcon priority={request.priority} />
-                <span className="text-white font-medium capitalize">{request.priority}</span>
+                <span className="text-primary font-medium capitalize">{request.priority}</span>
               </div>
             </div>
             <div>
-              <label className="text-[#f5f5dc]/60 text-sm">Room Number</label>
-              <div className="text-white font-medium">{request.room_number}</div>
+              <label className="text-secondary text-sm mb-1 block">Room Number</label>
+              <div className="text-primary font-medium">{request.room_number}</div>
             </div>
             <div>
-              <label className="text-[#f5f5dc]/60 text-sm">Guest Name</label>
-              <div className="text-white font-medium">{request.guest_name}</div>
+              <label className="text-secondary text-sm mb-1 block">Guest Name</label>
+              <div className="text-primary font-medium">{request.guest_name}</div>
             </div>
             <div>
-              <label className="text-[#f5f5dc]/60 text-sm">Language</label>
+              <label className="text-secondary text-sm mb-1 block">Language</label>
               <div className="mt-1">
                 <LanguageBadge language={request.language} />
               </div>
             </div>
             <div>
-              <label className="text-[#f5f5dc]/60 text-sm">Timestamp</label>
-              <div className="text-white font-medium">{request.timestamp.toLocaleString()}</div>
+              <label className="text-secondary text-sm mb-1 block">Timestamp</label>
+              <div className="text-primary font-medium text-sm">{request.timestamp.toLocaleString()}</div>
             </div>
           </div>
 
           {/* Details */}
           <div className="mb-6">
-            <label className="text-[#f5f5dc]/60 text-sm">Details</label>
-            <div className="mt-1 p-4 bg-white/5 rounded-lg text-white">
+            <label className="text-secondary text-sm mb-2 block">Details</label>
+            <div className="p-4 bg-secondary border border-light rounded-lg text-primary leading-relaxed">
               {request.details}
             </div>
           </div>
@@ -291,33 +291,33 @@ function DetailModal({
           {/* Transcript */}
           {request.transcript.length > 0 && (
             <div className="mb-6">
-              <div className="flex items-center justify-between mb-2">
-                <label className="text-[#f5f5dc]/60 text-sm flex items-center">
-                  <FiMessageSquare className="mr-2" />
+              <div className="flex items-center justify-between mb-3">
+                <label className="text-secondary text-sm flex items-center">
+                  <MessageSquare className="mr-2 w-4 h-4" strokeWidth={1.5} />
                   Conversation Transcript
                 </label>
                 <button
                   onClick={() => setShowOriginal(!showOriginal)}
-                  className="text-[#C9A227] text-sm hover:underline"
+                  className="text-taj-gold text-sm hover:underline"
                 >
                   {showOriginal ? 'Show Translation' : 'Show Original'}
                 </button>
               </div>
-              <div className="space-y-3 p-4 bg-white/5 rounded-lg max-h-60 overflow-y-auto">
+              <div className="space-y-3 p-4 bg-secondary border border-light rounded-lg max-h-60 overflow-y-auto">
                 {request.transcript.map(msg => (
                   <div key={msg.id} className={`${msg.role === 'agent' ? 'text-left' : 'text-right'}`}>
                     <div
                       className={`inline-block max-w-[80%] p-3 rounded-lg ${
                         msg.role === 'agent'
-                          ? 'bg-white/10 text-white'
-                          : 'bg-[#C9A227] text-[#722F37]'
+                          ? 'bg-primary border border-light text-primary'
+                          : 'bg-taj-gold text-white'
                       }`}
                     >
-                      <div className="text-xs opacity-70 mb-1">
+                      <div className="text-xs opacity-60 mb-1 font-medium">
                         {msg.role === 'agent' ? 'Concierge' : 'Guest'}
                       </div>
                       {msg.content}
-                      <div className="text-xs opacity-60 mt-1">
+                      <div className="text-xs opacity-50 mt-1">
                         {msg.timestamp.toLocaleTimeString()}
                       </div>
                     </div>
@@ -329,11 +329,11 @@ function DetailModal({
 
           {/* Status Update */}
           <div className="mb-6">
-            <label className="text-[#f5f5dc]/60 text-sm block mb-2">Update Status</label>
+            <label className="text-secondary text-sm block mb-2">Update Status</label>
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value as RequestStatus)}
-              className="w-full bg-white/10 border border-[#C9A227]/30 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-[#C9A227]"
+              className="w-full bg-secondary border border-theme rounded-lg px-4 py-3 text-primary focus:outline-none focus:border-taj-gold transition-colors"
             >
               <option value="pending">Pending</option>
               <option value="in-progress">In Progress</option>
@@ -343,14 +343,14 @@ function DetailModal({
           </div>
 
           {/* Action Buttons */}
-          <div className="flex space-x-3">
-            <button className="flex-1 py-2 bg-green-600 hover:bg-green-700 rounded-lg text-white font-medium transition-colors">
+          <div className="grid grid-cols-3 gap-3">
+            <button className="py-3 bg-green-600 hover:bg-green-700 rounded-lg text-white font-medium transition-colors text-sm">
               Mark Resolved
             </button>
-            <button className="flex-1 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg text-white font-medium transition-colors">
+            <button className="py-3 bg-blue-600 hover:bg-blue-700 rounded-lg text-white font-medium transition-colors text-sm">
               Assign to Staff
             </button>
-            <button className="flex-1 py-2 bg-gray-600 hover:bg-gray-700 rounded-lg text-white font-medium transition-colors">
+            <button className="py-3 bg-secondary border border-theme hover:bg-taj-gold/10 rounded-lg text-primary font-medium transition-colors text-sm">
               Add Note
             </button>
           </div>
@@ -395,62 +395,65 @@ export default function DashboardPage() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#722F37] to-[#4a1f26] p-4">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="mb-6 flex items-center justify-between">
-          <Link href="/" className="flex items-center text-[#f5f5dc] hover:text-white transition-colors">
-            <FiArrowLeft className="mr-2" />
-            Back to Home
+    <div className="min-h-screen bg-primary">
+      {/* Header */}
+      <header className="border-b border-light" style={{ height: 'var(--header-height)' }}>
+        <div className="h-full px-6 flex items-center justify-between max-w-7xl mx-auto">
+          <Link href="/" className="flex items-center text-secondary hover:text-primary transition-colors">
+            <ArrowLeft className="mr-2 w-4 h-4" strokeWidth={1.5} />
+            <span className="text-sm">Back to Home</span>
           </Link>
           <div className="text-center">
-            <h1 className="text-3xl font-serif text-[#C9A227]">TAJ</h1>
-            <p className="text-[#f5f5dc] text-sm">Operator Dashboard</p>
+            <h1 className="text-2xl font-serif text-taj-gold tracking-wide">TAJ</h1>
+            <p className="text-secondary text-xs">Operator Dashboard</p>
           </div>
-          <button className="flex items-center text-[#C9A227] hover:text-[#b89120] transition-colors">
-            <FiRefreshCw className="mr-2" />
+          <button className="flex items-center text-taj-gold hover:text-taj-gold/80 transition-colors text-sm">
+            <RefreshCw className="mr-2 w-4 h-4" strokeWidth={1.5} />
             Refresh
           </button>
         </div>
+      </header>
 
+      {/* Main Content */}
+      <div className="max-w-7xl mx-auto p-6">
         {/* Tabs */}
-        <div className="mb-6 flex items-center space-x-2 overflow-x-auto">
+        <div className="mb-6 flex items-center space-x-2 overflow-x-auto border-b border-light pb-3">
           <button
             onClick={() => setActiveTab('all')}
-            className={`px-6 py-3 rounded-lg font-medium transition-colors whitespace-nowrap ${
+            className={`px-6 py-2 rounded-lg font-medium transition-colors whitespace-nowrap text-sm ${
               activeTab === 'all'
-                ? 'bg-[#C9A227] text-[#722F37]'
-                : 'bg-white/10 text-white hover:bg-white/20'
+                ? 'bg-taj-gold text-white'
+                : 'bg-secondary border border-theme text-primary hover:border-taj-gold/50'
             }`}
           >
             All ({MOCK_REQUESTS.length})
           </button>
           <button
             onClick={() => setActiveTab('enquiry')}
-            className={`px-6 py-3 rounded-lg font-medium transition-colors whitespace-nowrap ${
+            className={`px-6 py-2 rounded-lg font-medium transition-colors whitespace-nowrap text-sm ${
               activeTab === 'enquiry'
-                ? 'bg-[#C9A227] text-[#722F37]'
-                : 'bg-white/10 text-white hover:bg-white/20'
+                ? 'bg-taj-gold text-white'
+                : 'bg-secondary border border-theme text-primary hover:border-taj-gold/50'
             }`}
           >
             Enquiries ({counts.enquiry})
           </button>
           <button
             onClick={() => setActiveTab('service')}
-            className={`px-6 py-3 rounded-lg font-medium transition-colors whitespace-nowrap ${
+            className={`px-6 py-2 rounded-lg font-medium transition-colors whitespace-nowrap text-sm ${
               activeTab === 'service'
-                ? 'bg-[#C9A227] text-[#722F37]'
-                : 'bg-white/10 text-white hover:bg-white/20'
+                ? 'bg-taj-gold text-white'
+                : 'bg-secondary border border-theme text-primary hover:border-taj-gold/50'
             }`}
           >
             Requests ({counts.service})
           </button>
           <button
             onClick={() => setActiveTab('complaint')}
-            className={`px-6 py-3 rounded-lg font-medium transition-colors whitespace-nowrap ${
+            className={`px-6 py-2 rounded-lg font-medium transition-colors whitespace-nowrap text-sm ${
               activeTab === 'complaint'
-                ? 'bg-[#C9A227] text-[#722F37]'
-                : 'bg-white/10 text-white hover:bg-white/20'
+                ? 'bg-taj-gold text-white'
+                : 'bg-secondary border border-theme text-primary hover:border-taj-gold/50'
             }`}
           >
             Complaints ({counts.complaint})
@@ -458,16 +461,16 @@ export default function DashboardPage() {
         </div>
 
         {/* Filters */}
-        <div className="mb-6 bg-white/10 backdrop-blur-md rounded-lg p-4 border border-[#C9A227]/30">
+        <div className="mb-6 bg-secondary border border-theme rounded-lg p-5">
           <div className="flex items-center space-x-4">
-            <FiFilter className="text-[#C9A227]" />
+            <Filter className="text-taj-gold w-4 h-4" strokeWidth={1.5} />
             <div className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className="text-[#f5f5dc] text-sm mb-1 block">Language</label>
+                <label className="text-secondary text-xs mb-2 block font-medium">Language</label>
                 <select
                   value={filterLanguage}
                   onChange={(e) => setFilterLanguage(e.target.value as any)}
-                  className="w-full bg-white/10 border border-[#C9A227]/30 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#C9A227]"
+                  className="w-full bg-primary border border-theme rounded-lg px-3 py-2 text-primary text-sm focus:outline-none focus:border-taj-gold transition-colors"
                 >
                   <option value="all">All Languages</option>
                   <option value="english">English</option>
@@ -476,11 +479,11 @@ export default function DashboardPage() {
                 </select>
               </div>
               <div>
-                <label className="text-[#f5f5dc] text-sm mb-1 block">Status</label>
+                <label className="text-secondary text-xs mb-2 block font-medium">Status</label>
                 <select
                   value={filterStatus}
                   onChange={(e) => setFilterStatus(e.target.value as any)}
-                  className="w-full bg-white/10 border border-[#C9A227]/30 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#C9A227]"
+                  className="w-full bg-primary border border-theme rounded-lg px-3 py-2 text-primary text-sm focus:outline-none focus:border-taj-gold transition-colors"
                 >
                   <option value="all">All Statuses</option>
                   <option value="pending">Pending</option>
@@ -495,7 +498,7 @@ export default function DashboardPage() {
                     setFilterLanguage('all')
                     setFilterStatus('all')
                   }}
-                  className="w-full py-2 bg-white/10 hover:bg-white/20 rounded-lg text-white transition-colors"
+                  className="w-full py-2 bg-primary border border-theme hover:bg-taj-gold/10 rounded-lg text-primary transition-colors text-sm font-medium"
                 >
                   Clear Filters
                 </button>
@@ -517,8 +520,18 @@ export default function DashboardPage() {
 
         {/* Empty State */}
         {filteredRequests.length === 0 && (
-          <div className="text-center py-12">
-            <p className="text-[#f5f5dc] text-lg">No requests found matching your filters</p>
+          <div className="text-center py-20">
+            <p className="text-secondary text-lg">No requests found matching your filters</p>
+            <button
+              onClick={() => {
+                setFilterLanguage('all')
+                setFilterStatus('all')
+                setActiveTab('all')
+              }}
+              className="mt-4 px-6 py-2 bg-taj-gold hover:bg-taj-gold/90 rounded-lg text-white transition-colors text-sm"
+            >
+              Reset All Filters
+            </button>
           </div>
         )}
 
