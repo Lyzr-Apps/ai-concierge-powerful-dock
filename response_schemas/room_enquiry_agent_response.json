@@ -1,0 +1,76 @@
+{
+  "agent_name": "Room Enquiry Agent",
+  "agent_id": "697b0835814f1038c0986d09",
+  "agent_purpose": "parser",
+  "description": "Captures room booking enquiry data through conversational flow and generates structured lead",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "conversation_step": "number",
+      "enquiry_data": {
+        "check_in_date": "null",
+        "check_out_date": "null",
+        "num_adults": "null",
+        "num_children": "null",
+        "occasion": "null",
+        "guest_name": "null",
+        "phone_number": "null",
+        "language_preference": "string"
+      },
+      "next_prompt": "string",
+      "lead_id": "null"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "conversation_step": 1,
+      "enquiry_data": {
+        "check_in_date": null,
+        "check_out_date": null,
+        "num_adults": null,
+        "num_children": null,
+        "occasion": null,
+        "guest_name": null,
+        "phone_number": null,
+        "language_preference": "english"
+      },
+      "next_prompt": "Thank you for your interest in booking a deluxe room for your anniversary! Could you please confirm your check-in and check-out dates in DD/MM/YYYY format? For example, if you\u2019d like to check in on 15/02/2025 and stay for 2 nights, your check-out would be 17/02/2025. Kindly confirm the dates.",
+      "lead_id": null
+    },
+    "metadata": {
+      "agent_name": "Room Enquiry Agent",
+      "timestamp": "2024-06-13T11:14:02.835Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-29T07:15:01.530362",
+  "test_message_used": "Parse this sample text for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "conversation_step": 1,
+      "enquiry_data": {
+        "check_in_date": null,
+        "check_out_date": null,
+        "num_adults": null,
+        "num_children": null,
+        "occasion": null,
+        "guest_name": null,
+        "phone_number": null,
+        "language_preference": "english"
+      },
+      "next_prompt": "Thank you for your interest in booking a deluxe room for your anniversary! Could you please confirm your check-in and check-out dates in DD/MM/YYYY format? For example, if you\u2019d like to check in on 15/02/2025 and stay for 2 nights, your check-out would be 17/02/2025. Kindly confirm the dates.",
+      "lead_id": null
+    },
+    "metadata": {
+      "agent_name": "Room Enquiry Agent",
+      "timestamp": "2024-06-13T11:14:02.835Z"
+    }
+  },
+  "test_passed": true
+}

@@ -1,0 +1,75 @@
+{
+  "agent_name": "Service Request Agent",
+  "agent_id": "697b084fbc6eb6293f550f2a",
+  "agent_purpose": "parser",
+  "description": "Captures housekeeping and room service requests and generates service tickets",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "conversation_step": "number",
+      "service_data": {
+        "room_number": "string",
+        "service_type": "null",
+        "items": [
+          "any"
+        ],
+        "special_instructions": "null",
+        "requested_time": "null",
+        "language_preference": "string"
+      },
+      "next_prompt": "string",
+      "ticket_id": "null",
+      "estimated_time": "null"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "conversation_step": 2,
+      "service_data": {
+        "room_number": "305",
+        "service_type": null,
+        "items": [],
+        "special_instructions": null,
+        "requested_time": null,
+        "language_preference": "english"
+      },
+      "next_prompt": "Thank you for sharing your room number, 305. How may I assist you today? Would you like housekeeping, room service, or both?",
+      "ticket_id": null,
+      "estimated_time": null
+    },
+    "metadata": {
+      "agent_name": "Service Request Agent",
+      "timestamp": "2024-06-13T07:45:30Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-29T07:15:04.450555",
+  "test_message_used": "Parse this sample text for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "conversation_step": 2,
+      "service_data": {
+        "room_number": "305",
+        "service_type": null,
+        "items": [],
+        "special_instructions": null,
+        "requested_time": null,
+        "language_preference": "english"
+      },
+      "next_prompt": "Thank you for sharing your room number, 305. How may I assist you today? Would you like housekeeping, room service, or both?",
+      "ticket_id": null,
+      "estimated_time": null
+    },
+    "metadata": {
+      "agent_name": "Service Request Agent",
+      "timestamp": "2024-06-13T07:45:30Z"
+    }
+  },
+  "test_passed": true
+}

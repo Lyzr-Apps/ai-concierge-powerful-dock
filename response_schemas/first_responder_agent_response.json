@@ -1,0 +1,73 @@
+{
+  "agent_name": "First Responder Agent",
+  "agent_id": "697b0896c03792e039e5b888",
+  "agent_purpose": "manager",
+  "description": "Routes guest calls to appropriate specialist agents based on language and intent detection",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "conversation_step": "number",
+      "enquiry_data": {
+        "check_in_date": "null",
+        "check_out_date": "null",
+        "num_adults": "null",
+        "num_children": "null",
+        "occasion": "null",
+        "guest_name": "null",
+        "phone_number": "null",
+        "language_preference": "string"
+      },
+      "next_prompt": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "conversation_step": 1,
+      "enquiry_data": {
+        "check_in_date": null,
+        "check_out_date": null,
+        "num_adults": null,
+        "num_children": null,
+        "occasion": null,
+        "guest_name": null,
+        "phone_number": null,
+        "language_preference": "english"
+      },
+      "next_prompt": "Thank you for choosing Taj Hotels. May I know the dates you would like to check in and check out next weekend? Please provide the exact dates (DD/MM/YYYY)."
+    },
+    "metadata": {
+      "agent_name": "Room Enquiry Agent",
+      "timestamp": "2024-06-14T10:36:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-29T07:14:57.422178",
+  "test_message_used": "Process this request and coordinate sub-agents",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "conversation_step": 1,
+      "enquiry_data": {
+        "check_in_date": null,
+        "check_out_date": null,
+        "num_adults": null,
+        "num_children": null,
+        "occasion": null,
+        "guest_name": null,
+        "phone_number": null,
+        "language_preference": "english"
+      },
+      "next_prompt": "Thank you for choosing Taj Hotels. May I know the dates you would like to check in and check out next weekend? Please provide the exact dates (DD/MM/YYYY)."
+    },
+    "metadata": {
+      "agent_name": "Room Enquiry Agent",
+      "timestamp": "2024-06-14T10:36:00Z"
+    }
+  },
+  "test_passed": true
+}

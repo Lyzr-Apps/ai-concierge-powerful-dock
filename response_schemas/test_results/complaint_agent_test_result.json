@@ -1,0 +1,31 @@
+{
+  "agent_name": "Complaint Agent",
+  "agent_id": "697b086b814f1038c0986d2b",
+  "test_message": "Room 412 - the air conditioning is not working and it's very hot. This is urgent",
+  "expected_purpose": "parser",
+  "timestamp": "2026-01-29T07:15:07.438780",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "conversation_step": 2,
+      "complaint_data": {
+        "room_number": "412",
+        "complaint_description": null,
+        "urgency_level": null,
+        "category": null,
+        "incident_time": null,
+        "language_preference": "english"
+      },
+      "next_prompt": "I sincerely apologize for the inconvenience, and I completely understand how uncomfortable this must be. Please tell me when you first noticed the air conditioning was not working, and if there have been any other issues in the room?",
+      "complaint_id": null,
+      "escalation_timeframe": null
+    },
+    "metadata": {
+      "agent_name": "Complaint Agent",
+      "timestamp": "2024-06-13T16:41:03Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"conversation_step\": 2,\n    \"complaint_data\": {\n      \"room_number\": \"412\",\n      \"complaint_description\": null,\n      \"urgency_level\": null,\n      \"category\": null,\n      \"incident_time\": null,\n      \"language_preference\": \"english\"\n    },\n    \"next_prompt\": \"I sincerely apologize for the inconvenience, and I completely understand how uncomfortable this must be. Please tell me when you first noticed the air conditioning was not working, and if there have been any other issues in the room?\",\n    \"complaint_id\": null,\n    \"escalation_timeframe\": null\n  },\n  \"metadata\": {\n    \"agent_name\": \"Complaint Agent\",\n    \"timestamp\": \"2024-06-13T16:41:03Z\"\n  }\n}"
+}

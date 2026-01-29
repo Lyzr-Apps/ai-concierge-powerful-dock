@@ -1,0 +1,31 @@
+{
+  "agent_name": "Service Request Agent",
+  "agent_id": "697b084fbc6eb6293f550f2a",
+  "test_message": "Room 305 needs fresh towels and I'd like to order breakfast - 2 masala dosas and filter coffee",
+  "expected_purpose": "parser",
+  "timestamp": "2026-01-29T07:15:04.449812",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "conversation_step": 2,
+      "service_data": {
+        "room_number": "305",
+        "service_type": null,
+        "items": [],
+        "special_instructions": null,
+        "requested_time": null,
+        "language_preference": "english"
+      },
+      "next_prompt": "Thank you for sharing your room number, 305. How may I assist you today? Would you like housekeeping, room service, or both?",
+      "ticket_id": null,
+      "estimated_time": null
+    },
+    "metadata": {
+      "agent_name": "Service Request Agent",
+      "timestamp": "2024-06-13T07:45:30Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"conversation_step\": 2,\n    \"service_data\": {\n      \"room_number\": \"305\",\n      \"service_type\": null,\n      \"items\": [],\n      \"special_instructions\": null,\n      \"requested_time\": null,\n      \"language_preference\": \"english\"\n    },\n    \"next_prompt\": \"Thank you for sharing your room number, 305. How may I assist you today? Would you like housekeeping, room service, or both?\",\n    \"ticket_id\": null,\n    \"estimated_time\": null\n  },\n  \"metadata\": {\n    \"agent_name\": \"Service Request Agent\",\n    \"timestamp\": \"2024-06-13T07:45:30Z\"\n  }\n}"
+}

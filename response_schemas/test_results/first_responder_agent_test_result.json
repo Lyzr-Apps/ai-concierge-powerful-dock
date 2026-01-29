@@ -1,0 +1,31 @@
+{
+  "agent_name": "First Responder Agent",
+  "agent_id": "697b0896c03792e039e5b888",
+  "test_message": "Hello, I need to book a room for next weekend",
+  "expected_purpose": "manager",
+  "timestamp": "2026-01-29T07:14:57.421633",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "conversation_step": 1,
+      "enquiry_data": {
+        "check_in_date": null,
+        "check_out_date": null,
+        "num_adults": null,
+        "num_children": null,
+        "occasion": null,
+        "guest_name": null,
+        "phone_number": null,
+        "language_preference": "english"
+      },
+      "next_prompt": "Thank you for choosing Taj Hotels. May I know the dates you would like to check in and check out next weekend? Please provide the exact dates (DD/MM/YYYY)."
+    },
+    "metadata": {
+      "agent_name": "Room Enquiry Agent",
+      "timestamp": "2024-06-14T10:36:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"conversation_step\": 1,\n    \"enquiry_data\": {\n      \"check_in_date\": null,\n      \"check_out_date\": null,\n      \"num_adults\": null,\n      \"num_children\": null,\n      \"occasion\": null,\n      \"guest_name\": null,\n      \"phone_number\": null,\n      \"language_preference\": \"english\"\n    },\n    \"next_prompt\": \"Thank you for choosing Taj Hotels. May I know the dates you would like to check in and check out next weekend? Please provide the exact dates (DD/MM/YYYY).\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Room Enquiry Agent\",\n    \"timestamp\": \"2024-06-14T10:36:00Z\"\n  }\n}"
+}

@@ -1,0 +1,59 @@
+{
+  "workflow_name": "Taj Digital Concierge",
+  "created_at": "2026-01-29T00:00:00Z",
+  "agents": [
+    {
+      "agent_name": "First Responder Agent",
+      "agent_id": "697b0896c03792e039e5b888",
+      "agent_type": "Manager",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "697b0835814f1038c0986d09",
+        "697b084fbc6eb6293f550f2a",
+        "697b086b814f1038c0986d2b"
+      ],
+      "status": "created",
+      "schema_saved": true
+    },
+    {
+      "agent_name": "Room Enquiry Agent",
+      "agent_id": "697b0835814f1038c0986d09",
+      "agent_type": "Sub-Agent",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.4,
+      "top_p": 1,
+      "status": "created",
+      "schema_saved": true
+    },
+    {
+      "agent_name": "Service Request Agent",
+      "agent_id": "697b084fbc6eb6293f550f2a",
+      "agent_type": "Sub-Agent",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.4,
+      "top_p": 1,
+      "status": "created",
+      "schema_saved": true
+    },
+    {
+      "agent_name": "Complaint Agent",
+      "agent_id": "697b086b814f1038c0986d2b",
+      "agent_type": "Sub-Agent",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.3,
+      "top_p": 1,
+      "status": "created",
+      "schema_saved": true
+    }
+  ],
+  "total_agents": 4,
+  "manager_agents": 1,
+  "sub_agents": 3,
+  "workflow_complete": true
+}

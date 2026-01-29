@@ -1,0 +1,90 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Inbound Call",
+      "nodeCategory": "input",
+      "position": { "x": 100, "y": 200 }
+    },
+    {
+      "id": "first_responder_agent",
+      "type": "Agent",
+      "label": "First Responder Agent",
+      "nodeCategory": "agent",
+      "agentId": "697b0896c03792e039e5b888",
+      "position": { "x": 400, "y": 200 }
+    },
+    {
+      "id": "room_enquiry_agent",
+      "type": "Agent",
+      "label": "Room Enquiry Agent",
+      "nodeCategory": "agent",
+      "agentId": "697b0835814f1038c0986d09",
+      "position": { "x": 250, "y": 400 }
+    },
+    {
+      "id": "service_request_agent",
+      "type": "Agent",
+      "label": "Service Request Agent",
+      "nodeCategory": "agent",
+      "agentId": "697b084fbc6eb6293f550f2a",
+      "position": { "x": 450, "y": 400 }
+    },
+    {
+      "id": "complaint_agent",
+      "type": "Agent",
+      "label": "Complaint Agent",
+      "nodeCategory": "agent",
+      "agentId": "697b086b814f1038c0986d2b",
+      "position": { "x": 650, "y": 400 }
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Response",
+      "nodeCategory": "end",
+      "position": { "x": 450, "y": 600 }
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "first_responder_agent",
+      "id": "edge-1"
+    },
+    {
+      "source": "first_responder_agent",
+      "target": "room_enquiry_agent",
+      "id": "edge-2",
+      "label": "Room Booking Intent"
+    },
+    {
+      "source": "first_responder_agent",
+      "target": "service_request_agent",
+      "id": "edge-3",
+      "label": "Service Request Intent"
+    },
+    {
+      "source": "first_responder_agent",
+      "target": "complaint_agent",
+      "id": "edge-4",
+      "label": "Complaint Intent"
+    },
+    {
+      "source": "room_enquiry_agent",
+      "target": "output_node",
+      "id": "edge-5"
+    },
+    {
+      "source": "service_request_agent",
+      "target": "output_node",
+      "id": "edge-6"
+    },
+    {
+      "source": "complaint_agent",
+      "target": "output_node",
+      "id": "edge-7"
+    }
+  ]
+}
